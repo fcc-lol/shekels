@@ -1,0 +1,10 @@
+{
+  "app_id": "shekels",
+  "app_name": "Shekels",
+  "domain": "https://shekels.fcc.lol",
+  "host": "localhost",
+  "port": "3121",
+  "author": "fcc",
+  "anthropic": false,
+  "created_on": "Thu Dec 10 16:53:21 UTC 2026"
+}
