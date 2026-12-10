@@ -107,9 +107,9 @@ function Row({ person, editing, flash, rowRef }) {
             </svg>
           </button>
 
-          <span className="coin" aria-label={`${person.count} drinks`}>
+          <span key={person.count} className="coin" aria-label={`${person.count} drinks`}>
             <img className="coin-stars" src={coinStars} alt="" draggable="false" />
-            <span key={person.count} className={`coin-number coin-digits-${digits}`}>
+            <span className={`coin-number coin-digits-${digits}`}>
               {person.count}
             </span>
           </span>

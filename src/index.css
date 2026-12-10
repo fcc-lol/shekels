@@ -420,6 +420,8 @@ img {
   border-radius: 50%;
   background: var(--gold);
   overflow: hidden;
+  /* The whole coin pops when its number changes. */
+  animation: bump 0.18s ease-out;
 }
 
 .coin-stars {
@@ -436,7 +438,6 @@ img {
   line-height: 1;
   color: var(--gold-ink);
   font-variant-numeric: tabular-nums;
-  animation: bump 0.18s ease-out;
 }
 
 .coin-digits-3 {
@@ -445,7 +446,7 @@ img {
 
 @keyframes bump {
   from {
-    transform: scale(1.25);
+    transform: scale(1.2);
   }
   to {
     transform: scale(1);
@@ -463,7 +464,7 @@ img {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .coin-number,
+  .coin,
   .row-flash {
     animation: none;
   }
