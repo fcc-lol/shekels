@@ -60,9 +60,21 @@ function Status({ loaded, live, pending, sendFailing }) {
 function Row({ person, editing, flash, rowRef }) {
   const [confirming, setConfirming] = useState(false);
 
+  // Counts how many times this row's number has changed while on screen, so
+  // the coin pops on a change but not when the page loads or the row reappears.
+  const [bump, setBump] = useState(0);
+  const lastCount = useRef(person.count);
+
   useEffect(() => {
     if (!editing) setConfirming(false);
+    setBump(0);
   }, [editing]);
+
+  useEffect(() => {
+    if (lastCount.current === person.count) return;
+    lastCount.current = person.count;
+    if (!editing) setBump((value) => value + 1);
+  }, [person.count, editing]);
 
   const digits = String(person.count).length;
 
@@ -107,7 +119,10 @@ function Row({ person, editing, flash, rowRef }) {
             </svg>
           </button>
 
-          <span key={person.count} className="coin" aria-label={`${person.count} drinks`}>
+          <span
+            key={bump}
+            className={`coin${bump > 0 ? ' coin-bump' : ''}`}
+            aria-label={`${person.count} drinks`}>
             <img className="coin-stars" src={coinStars} alt="" draggable="false" />
             <span className={`coin-number coin-digits-${digits}`}>
               {person.count}
