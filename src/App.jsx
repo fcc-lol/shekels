@@ -36,7 +36,7 @@ function Status({ loaded, live, pending, sendFailing }) {
   const changes = `${pending} ${pending === 1 ? 'change' : 'changes'}`;
 
   let tone = 'ok';
-  let text = 'Live';
+  let text = 'Connected';
 
   if (pending > 0 && (sendFailing || slow)) {
     tone = 'bad';

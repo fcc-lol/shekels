@@ -9,6 +9,12 @@
   --ink: #0b1f4d;
   --ink-soft: #4a5a85;
   --press: #e6ecf9;
+  --connected: #1a9c4b;
+
+  /* The only three text sizes. */
+  --sm: 14px;
+  --md: 18px;
+  --lg: 28px;
 
   --display: 'Chango', 'Arial Black', sans-serif;
   --text: 'Jost', 'Futura', 'Avenir Next', 'Helvetica Neue', sans-serif;
@@ -39,7 +45,7 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--text);
-  font-size: 17px;
+  font-size: var(--md);
   font-weight: 500;
   line-height: 1.3;
   -webkit-font-smoothing: antialiased;
@@ -106,18 +112,17 @@ img {
   padding-top: env(safe-area-inset-top);
 }
 
+/* Everything runs the full width of the screen; only the content is inset. */
 .header-inner,
-.main {
-  width: 100%;
-  max-width: 560px;
-  margin: 0 auto;
+.row,
+.empty {
   padding-left: max(16px, env(safe-area-inset-left));
   padding-right: max(16px, env(safe-area-inset-right));
 }
 
 .header-inner {
   padding-top: 12px;
-  padding-bottom: 8px;
+  padding-bottom: 12px;
 }
 
 .masthead {
@@ -127,8 +132,8 @@ img {
 }
 
 .masthead-coin {
-  width: 52px;
-  height: 52px;
+  width: 76px;
+  height: 76px;
   flex: none;
 }
 
@@ -140,7 +145,7 @@ img {
 .masthead h1 {
   font-family: var(--display);
   font-weight: 400;
-  font-size: 28px;
+  font-size: var(--lg);
   line-height: 1;
   letter-spacing: 0.02em;
   text-transform: uppercase;
@@ -148,8 +153,8 @@ img {
 }
 
 .masthead p {
-  margin-top: 5px;
-  font-size: 13px;
+  margin-top: 8px;
+  font-size: var(--sm);
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -162,19 +167,22 @@ img {
   min-width: 56px;
   height: 44px;
   padding: 0 10px;
-  font-size: 14px;
+  font-size: var(--sm);
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-soft);
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
 }
 
 .text-button:active {
   color: var(--ink);
   background: var(--press);
+}
+
+/* Line the button's text up with the right-hand edge of the content. */
+.masthead .text-button,
+.row-confirm .text-button:last-child {
+  margin-right: -10px;
 }
 
 .text-button-strong {
@@ -183,7 +191,7 @@ img {
 
 .add {
   display: flex;
-  gap: 8px;
+  gap: 12px;
   margin-top: 12px;
 }
 
@@ -198,8 +206,8 @@ img {
   width: 100%;
   height: 50px;
   padding: 0 46px 0 14px;
-  /* 16px or more, so iOS does not zoom the page when the field is focused. */
-  font-size: 18px;
+  /* --md is over 16px, so iOS does not zoom the page when the field is focused. */
+  font-size: var(--md);
   font-weight: 500;
   background: #ffffff;
   border: 2px solid var(--coin);
@@ -249,7 +257,7 @@ img {
   padding: 0 18px;
   background: var(--coin);
   color: #ffffff;
-  font-size: 15px;
+  font-size: var(--sm);
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -267,9 +275,9 @@ img {
   display: flex;
   align-items: baseline;
   gap: 7px;
-  margin-top: 8px;
+  margin-top: 12px;
   min-height: 17px;
-  font-size: 13px;
+  font-size: var(--sm);
   line-height: 17px;
   color: var(--ink-soft);
 }
@@ -281,6 +289,10 @@ img {
   border-radius: 50%;
   background: var(--coin);
   transform: translateY(-1px);
+}
+
+.status-ok .status-dot {
+  background: var(--connected);
 }
 
 .status-wait .status-dot {
@@ -314,11 +326,11 @@ img {
   display: flex;
   align-items: center;
   gap: 12px;
-  min-height: 76px;
-  padding: 8px 0;
+  /* Fixed, so a row is the same height in the list and in edit mode. */
+  height: 76px;
   border-bottom: 1px solid var(--rule);
   /* Keeps a row clear of the sticky header when it is scrolled into view. */
-  scroll-margin-top: 190px;
+  scroll-margin-top: 220px;
 }
 
 .row-flash {
@@ -328,7 +340,7 @@ img {
 .row-name {
   flex: 1;
   min-width: 0;
-  font-size: 20px;
+  font-size: var(--md);
   font-weight: 700;
   line-height: 1.2;
   overflow-wrap: anywhere;
@@ -338,22 +350,27 @@ img {
   overflow: hidden;
 }
 
+/* Same box in both modes, so names wrap the same way and rows never move. */
 .row-controls,
 .row-confirm {
   flex: none;
   display: flex;
   align-items: center;
+  justify-content: flex-end;
+  width: 192px;
+  height: 60px;
 }
 
 .row-controls {
-  gap: 8px;
+  gap: 12px;
 }
 
 .row-edit-count {
   min-width: 2ch;
-  margin-right: 6px;
+  margin-right: 12px;
   font-family: var(--display);
-  font-size: 22px;
+  font-size: var(--lg);
+  line-height: 1;
   text-align: right;
   color: var(--coin);
 }
@@ -426,24 +443,21 @@ img {
 .coin-number {
   position: relative;
   font-family: var(--display);
-  font-size: 26px;
+  font-size: var(--lg);
   line-height: 1;
   color: var(--gold-ink);
   font-variant-numeric: tabular-nums;
   animation: bump 0.18s ease-out;
 }
 
-.coin-digits-2 {
-  font-size: 23px;
-}
-
 .coin-digits-3 {
-  font-size: 17px;
+  font-size: var(--md);
 }
 
 .empty {
-  padding: 28px 0;
-  font-size: 18px;
+  padding-top: 28px;
+  padding-bottom: 28px;
+  font-size: var(--md);
   color: var(--ink-soft);
   -webkit-user-select: none;
   user-select: none;
