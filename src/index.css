@@ -1,13 +1,14 @@
 :root {
-  /* Greys taken from the Shekels 2024 coin designs. */
-  --paper: #fafafa;
-  --coin: #666666;
-  --coin-dark: #474747;
-  --coin-light: #eaeaea;
-  --rule: #dcdcdc;
-  --ink: #2e2e2e;
-  --ink-soft: #6b6b6b;
-  --press: #ececec;
+  /* Chanukah blue, white and gelt gold, on the Shekels 2024 coin shapes. */
+  --paper: #f7f9fd;
+  --coin: #0f3fa8;
+  --coin-dark: #0a2a73;
+  --gold: #e8b93a;
+  --gold-ink: #0a2a73;
+  --rule: #d5ddef;
+  --ink: #0b1f4d;
+  --ink-soft: #4a5a85;
+  --press: #e6ecf9;
 
   --display: 'Chango', 'Arial Black', sans-serif;
   --text: 'Jost', 'Futura', 'Avenir Next', 'Helvetica Neue', sans-serif;
@@ -211,7 +212,7 @@ img {
 }
 
 .add input::placeholder {
-  color: #8a8a8a;
+  color: #7483a8;
   opacity: 1;
 }
 
@@ -259,7 +260,7 @@ img {
 }
 
 .add-submit:disabled {
-  background: #c4c4c4;
+  background: #b9c4de;
 }
 
 .status {
@@ -389,8 +390,8 @@ img {
 }
 
 .step-minus:disabled {
-  color: #cfcfcf;
-  box-shadow: inset 0 0 0 2px #dddddd;
+  color: #c3cde6;
+  box-shadow: inset 0 0 0 2px #d5ddef;
 }
 
 .step-plus {
@@ -411,7 +412,7 @@ img {
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: var(--coin);
+  background: var(--gold);
   overflow: hidden;
 }
 
@@ -427,7 +428,7 @@ img {
   font-family: var(--display);
   font-size: 26px;
   line-height: 1;
-  color: var(--coin-light);
+  color: var(--gold-ink);
   font-variant-numeric: tabular-nums;
   animation: bump 0.18s ease-out;
 }
@@ -460,7 +461,7 @@ img {
 @keyframes flash {
   0%,
   35% {
-    background: #e2e2e2;
+    background: #fbeab0;
   }
   100% {
     background: transparent;

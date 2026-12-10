@@ -26,4 +26,4 @@ npm test                     # multi-admin sync checks against a temporary datab
 
 Push to `main`. A GitHub Action pushes to the fcc server, which installs, builds and restarts the app under pm2.
 
-Design reference: the Shekels 2024 Figma file (coin tokens, greys). Chango and Jost stand in for Chercan and Futura PT.
+Design reference: the Shekels 2024 Figma file (coin tokens), recoloured in Chanukah blue, white and gelt gold. Chango and Jost stand in for Chercan and Futura PT.
