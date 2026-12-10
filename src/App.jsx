@@ -78,7 +78,7 @@ function Row({ person, editing, flash, rowRef }) {
             </button>
             <button
               type="button"
-              className="text-button text-button-strong"
+              className="text-button text-button-danger"
               onClick={() => removePerson(person.id)}>
               Remove
             </button>
@@ -86,7 +86,10 @@ function Row({ person, editing, flash, rowRef }) {
         ) : (
           <span className="row-confirm">
             <span className="row-edit-count">{person.count}</span>
-            <button type="button" className="text-button" onClick={() => setConfirming(true)}>
+            <button
+              type="button"
+              className="text-button text-button-danger"
+              onClick={() => setConfirming(true)}>
               Remove
             </button>
           </span>

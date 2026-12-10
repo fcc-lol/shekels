@@ -10,6 +10,7 @@
   --ink-soft: #4a5a85;
   --press: #e6ecf9;
   --connected: #14803c;
+  --danger: #c62828;
 
   /* The only three text sizes. */
   --sm: 14px;
@@ -174,8 +175,9 @@ img {
   margin-right: -10px;
 }
 
-.text-button-strong {
-  color: var(--ink);
+.text-button-danger,
+.text-button-danger:active {
+  color: var(--danger);
 }
 
 .add {
