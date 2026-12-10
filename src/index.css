@@ -109,7 +109,7 @@ img {
   top: 0;
   z-index: 10;
   background: var(--paper);
-  border-bottom: 2px solid var(--coin);
+  border-bottom: 1px solid var(--rule);
   padding-top: env(safe-area-inset-top);
 }
 
