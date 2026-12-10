@@ -14,7 +14,7 @@
 
   /* The only three text sizes. */
   --sm: 14px;
-  --md: 18px;
+  --md: 20px;
   --lg: 28px;
 
   --display: 'Chango', 'Arial Black', sans-serif;
@@ -472,6 +472,7 @@ img {
 
 .coin-digits-3 {
   font-size: var(--md);
+  letter-spacing: -0.06em;
 }
 
 @keyframes bump {
