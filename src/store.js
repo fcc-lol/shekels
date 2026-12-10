@@ -115,7 +115,6 @@ export function getSnapshot() {
     snapshot = {
       loaded,
       people,
-      total: people.reduce((sum, person) => sum + person.count, 0),
       pending: queue.length,
       live: streamOpen,
       sendFailing,

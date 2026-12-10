@@ -40,7 +40,7 @@ function Status({ loaded, live, pending, sendFailing }) {
 
   if (pending > 0 && (sendFailing || slow)) {
     tone = 'bad';
-    text = `No connection. ${changes} saved on this phone, sending when it's back.`;
+    text = `Offline · ${changes} waiting to send`;
   } else if (!loaded) {
     tone = 'wait';
     text = 'Connecting…';
@@ -179,10 +179,6 @@ export default function App() {
             <img className="masthead-coin" src={dreidelCoin} alt="" draggable="false" />
             <div className="masthead-text">
               <h1>Shekels</h1>
-              <p>
-                {state.total} {state.total === 1 ? 'drink' : 'drinks'} · {peopleCount}{' '}
-                {peopleCount === 1 ? 'person' : 'people'}
-              </p>
             </div>
             {peopleCount > 0 && (
               <button
@@ -223,9 +219,6 @@ export default function App() {
                 </button>
               )}
             </div>
-            <button type="submit" className="add-submit" disabled={!name}>
-              {exact ? 'Show' : 'Add'}
-            </button>
           </form>
 
           <Status
@@ -238,7 +231,17 @@ export default function App() {
       </header>
 
       <main className="main">
-        {visible.length > 0 ? (
+        {name && !exact && (
+          <button type="button" className="row row-add" onClick={submit}>
+            <span className="row-name">Add “{name}”</span>
+            <span className="step step-plus" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M5 12h14M12 5v14" />
+              </svg>
+            </span>
+          </button>
+        )}
+        {visible.length > 0 && (
           <ul className="list">
             {visible.map((person) => (
               <Row
@@ -253,14 +256,6 @@ export default function App() {
               />
             ))}
           </ul>
-        ) : name ? (
-          <p className="empty">
-            No one called “{name}” yet. Tap Add to put them on the list.
-          </p>
-        ) : state.loaded ? (
-          <p className="empty">No one yet. Type a name above to add the first person.</p>
-        ) : (
-          <p className="empty">Loading the list…</p>
         )}
       </main>
     </div>

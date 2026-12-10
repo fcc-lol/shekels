@@ -9,7 +9,7 @@
   --ink: #0b1f4d;
   --ink-soft: #4a5a85;
   --press: #e6ecf9;
-  --connected: #1a9c4b;
+  --connected: #14803c;
 
   /* The only three text sizes. */
   --sm: 14px;
@@ -114,8 +114,7 @@ img {
 
 /* Everything runs the full width of the screen; only the content is inset. */
 .header-inner,
-.row,
-.empty {
+.row {
   padding-left: max(16px, env(safe-area-inset-left));
   padding-right: max(16px, env(safe-area-inset-right));
 }
@@ -152,16 +151,6 @@ img {
   color: var(--coin-dark);
 }
 
-.masthead p {
-  margin-top: 8px;
-  font-size: var(--sm);
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-  font-variant-numeric: tabular-nums;
-}
-
 .text-button {
   flex: none;
   min-width: 56px;
@@ -190,8 +179,6 @@ img {
 }
 
 .add {
-  display: flex;
-  gap: 12px;
   margin-top: 12px;
 }
 
@@ -250,27 +237,6 @@ img {
   height: 20px;
 }
 
-.add-submit {
-  flex: none;
-  min-width: 84px;
-  height: 50px;
-  padding: 0 18px;
-  background: var(--coin);
-  color: #ffffff;
-  font-size: var(--sm);
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.add-submit:active:not(:disabled) {
-  background: var(--coin-dark);
-}
-
-.add-submit:disabled {
-  background: #b9c4de;
-}
-
 .status {
   display: flex;
   align-items: baseline;
@@ -279,7 +245,14 @@ img {
   min-height: 17px;
   font-size: var(--sm);
   line-height: 17px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--ink-soft);
+}
+
+.status-ok {
+  color: var(--connected);
 }
 
 .status-dot {
@@ -331,6 +304,20 @@ img {
   border-bottom: 1px solid var(--rule);
   /* Keeps a row clear of the sticky header when it is scrolled into view. */
   scroll-margin-top: 220px;
+}
+
+/* Shown while a typed name is not on the list yet: the whole row adds it. */
+.row-add {
+  width: 100%;
+  text-align: left;
+}
+
+.row-add:active {
+  background: var(--press);
+}
+
+.row-add:active .step-plus {
+  background: var(--coin-dark);
 }
 
 .row-flash {
@@ -452,15 +439,6 @@ img {
 
 .coin-digits-3 {
   font-size: var(--md);
-}
-
-.empty {
-  padding-top: 28px;
-  padding-bottom: 28px;
-  font-size: var(--md);
-  color: var(--ink-soft);
-  -webkit-user-select: none;
-  user-select: none;
 }
 
 @keyframes bump {
