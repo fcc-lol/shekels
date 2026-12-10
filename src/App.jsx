@@ -275,6 +275,11 @@ export default function App() {
             ))}
           </ul>
         )}
+        {peopleCount > 0 && !name && (
+          <a className="text-button export" href="/api/export.xlsx" download>
+            Export XLS
+          </a>
+        )}
       </main>
     </div>
   );

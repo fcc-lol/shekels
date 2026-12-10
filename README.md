@@ -6,7 +6,7 @@ Live at https://shekels.fcc.lol
 
 ## How it works
 
-- `server.js` is an Express server with a SQLite file (`data.sqlite`) next to it. It serves the built app from `dist/` and three endpoints: `GET /api/state`, `GET /api/events` (live stream) and `POST /api/ops`.
+- `server.js` is an Express server with a SQLite file (`data.sqlite`) next to it. It serves the built app from `dist/` and three endpoints: `GET /api/state`, `GET /api/events` (live stream) and `POST /api/ops`. `GET /api/export.xlsx` downloads the list as an Excel file (written by `xlsx.js`, no dependencies).
 - Every tap is sent as a numbered operation ("one more for this person"), not as a new total, so two admins tapping the same person both count.
 - The server remembers the highest operation number it has applied for each device. A request that is sent again after a lost reply is ignored the second time.
 - The app shows a tap straight away, keeps unsent taps in the tab's storage, and keeps sending until the server confirms them. The line under the name field says when changes are waiting.

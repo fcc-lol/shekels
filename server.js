@@ -3,6 +3,7 @@ import Database from "better-sqlite3";
 import { randomUUID } from "crypto";
 import { fileURLToPath } from "url";
 import { dirname, join } from "path";
+import { buildXlsx } from "./xlsx.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -221,6 +222,28 @@ app.get("/api/events", (req, res) => {
 
   subscribers.add(subscriber);
   req.on("close", () => subscribers.delete(subscriber));
+});
+
+// The list as an Excel file: one row per person, alphabetical, with a total.
+app.get("/api/export.xlsx", (req, res) => {
+  const people = selectPeople
+    .all()
+    .sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" }));
+  const total = people.reduce((sum, person) => sum + person.count, 0);
+  const rows = [
+    ["Name", "Drinks"],
+    ...people.map((person) => [person.name, person.count]),
+    ["Total", total],
+  ];
+  const file = buildXlsx("Shekels", rows, [0, rows.length - 1]);
+  const date = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
+
+  res.set({
+    "Content-Type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "Content-Disposition": `attachment; filename="shekels-${date}.xlsx"`,
+    "Content-Length": file.length,
+  });
+  res.end(file);
 });
 
 app.post("/api/ops", (req, res) => {

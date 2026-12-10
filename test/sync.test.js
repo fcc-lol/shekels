@@ -180,6 +180,16 @@ try {
   await readUntil((s) => countOf(s, zed) === 1);
   await reader.cancel();
 
+  // Excel export: a real zip with one row per person plus a header and total.
+  const exported = await fetch(`${base}/api/export.xlsx`);
+  assert.equal(exported.status, 200);
+  assert.match(exported.headers.get('content-disposition'), /attachment; filename="shekels-\d{4}-\d{2}-\d{2}\.xlsx"/);
+  const bytes = Buffer.from(await exported.arrayBuffer());
+  assert.equal(bytes.subarray(0, 2).toString(), 'PK');
+  const sheet = bytes.toString('utf8');
+  assert.ok(sheet.includes('Dana Levi') && sheet.includes('>Total<'));
+  assert.equal(sheet.match(/<row /g).length, (await getState()).people.length + 2);
+
   // Removing.
   result = await post(alice, [{ seq: 900, type: 'remove', personId: zed }]);
   assert.equal(countOf(result.body, zed), undefined);

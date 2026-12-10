@@ -164,6 +164,15 @@ img {
   color: var(--ink-soft);
 }
 
+/* The export link under the list. */
+.export {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 16px;
+  margin-left: max(6px, calc(env(safe-area-inset-left) - 10px));
+  text-decoration: none;
+}
+
 .text-button:active {
   color: var(--ink);
   background: var(--press);
